@@ -58,7 +58,7 @@ Launch *Quick Open*,
 Type `theme` and choose `Preferences: Color Theme`, then select the Akonio Theme from the list. After the activation the theme will set the correct icons theme for you, based on your picked theme variant.
 
 
-This repo contains both the version of Akonio theme in ```.vsix``` format. You can directly download the ```.vsix``` file and follow the above instructions to install it.
+Packaged builds are published as ```.vsix``` assets on the [GitHub Releases](https://github.com/achilleslinux/Akonio-Material-Theme/releases) page. Download a release asset and install it with `code --install-extension <file>.vsix`, or use **Extensions: Install from VSIX...** in VS Code.
 
 Feel free to fork this repo and customize it.
 Please star the repo

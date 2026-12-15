@@ -3,24 +3,107 @@
 
 name: code_checker
 
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
 
 jobs:
   testcases:
     name: Validate Code
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Setting up Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
-          node-version: "14.15.3"
+          node-version: "20"
 
       - name: Installing
         run: npm install --silent
 
       - name: Checking Lint Error
         run: ./node_modules/.bin/eslint --ext .ts,.tsx . || exit 0
+
+  release:
+    name: Publish VSIX Release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setting up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore VSIX packages removed in this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            exit 0
+          fi
+          mapfile -t previous < <(git ls-tree --name-only HEAD^ | grep -E '^akonio-.*\.vsix$' || true)
+          if [ ${#previous[@]} -eq 0 ]; then
+            exit 0
+          fi
+          git archive --format=tar HEAD^ -- "${previous[@]}" | tar -x
+
+      - name: Package current extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          if [ -f "akonio-${version}.vsix" ]; then
+            echo "akonio-${version}.vsix already present"
+            exit 0
+          fi
+          npm install --silent
+          npm run package
+
+      - name: Create GitHub releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TARGET: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(akonio-*.vsix)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No VSIX packages to publish"
+            exit 0
+          fi
+          mapfile -t sorted < <(printf '%s\n' "${files[@]}" | sort -V)
+          highest="${sorted[-1]}"
+          for asset in "${sorted[@]}"; do
+            version="${asset#akonio-}"
+            version="${version%.vsix}"
+            tag="v${version}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release ${tag} already exists"
+              continue
+            fi
+            if [ "$asset" = "$highest" ]; then
+              latest_args=(--latest)
+            else
+              latest_args=(--latest=false)
+            fi
+            gh release create "$tag" "$asset" \
+              --target "$RELEASE_TARGET" \
+              --title "$tag" \
+              --notes "Akonio Material Theme ${tag}." \
+              "${latest_args[@]}"
+            echo "Created ${tag}"
+          done
