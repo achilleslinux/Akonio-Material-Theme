@@ -1,64 +1,72 @@
-<h1><p align="center">Akonio-Material-Theme</p></h1>
+# Akonio Material Theme
 
-[![Akonio-Material-Theme](https://img.shields.io/visual-studio-marketplace/d/AvinashKumar.akonio)]()
-[![Akonio-Material-Theme](https://img.shields.io/visual-studio-marketplace/i/AvinashKumar.akonio)]()
-[![made-for-VSCode](https://img.shields.io/badge/Made%20for-VSCode-1f425f.svg)](https://code.visualstudio.com/)
-[![CircleCI](https://img.shields.io/circleci/project/github/ntkme/github-buttons/master.svg)](https://circleci.com/gh/ntkme/github-buttons)
+Dark, light, grey, and glass color themes for Visual Studio Code, with a matching file icon theme.
 
-<p align="center"><img width="980px" src="https://github.com/achilleslinux/Akonio-Material-Theme/blob/master/images/preview.png"></p>
-The most dark theme made for Visual Studio Code. You can help by reporting issues.
+[![Version](https://img.shields.io/visual-studio-marketplace/v/AvinashKumar.akonio)](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/AvinashKumar.akonio)](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio)
+[![Downloads](https://img.shields.io/visual-studio-marketplace/d/AvinashKumar.akonio)](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 
-- [Getting started](#getting-started)
-    - [Installation](#installation)
-            - [GitHub Repository Clone](#github-repository-clone)
-    - [Activate theme](#activate-theme)
-    
-# Getting started
+![Akonio preview](images/preview.png)
 
-You can install this awesome theme through the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio).
+## Themes
 
-## Installation
+| Theme | Look |
+| --- | --- |
+| **Akonio Dark** | Near-black editor with gold highlights |
+| **Akonio Light** | Light workbench for daytime reading |
+| **Akonio Grey** | Soft grey surfaces with the same syntax colors |
+| **Akonio Glass** | Frosted midnight panes, ice-cyan focus, and cool syntax colors |
 
-Launch *Quick Open*
-  - <img src="https://www.kernel.org/theme/images/logos/favicon.png" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf">Linux</a> `Ctrl+P`
-  - <img src="https://developer.apple.com/favicon.ico" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf">macOS</a> `⌘P`
-  - <img src="https://www.microsoft.com/favicon.ico" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf">Windows</a> `Ctrl+P`
+<p>
+  <img src="images/akonio-glass.png" width="96" alt="Akonio Glass icon">
+</p>
 
-Paste the following command and press `Enter`:
+Akonio Glass uses layered slate surfaces, hairline cyan borders, and a cool syntax palette: violet keywords, aqua operators, mint strings, and warm constants. Select **Akonio Glass** from the Color Theme picker.
 
-```shell
+## Install
+
+From VS Code, open Quick Open (`Ctrl+P` on Linux and Windows, `Cmd+P` on macOS) and run:
+
+```text
 ext install AvinashKumar.akonio
 ```
-## GitHub Repository Clone
 
-Change to your `.vscode/extensions` [VS Code extensions directory](https://code.visualstudio.com/docs/extensions/install-extension#_side-loading).
-Depending on your platform it is located in the following folders:
-
-  - <img src="https://www.kernel.org/theme/images/logos/favicon.png" width=16 height=16/> **Linux** `~/.vscode/extensions`
-  - <img src="https://developer.apple.com/favicon.ico" width=16 height=16/> **macOs** `~/.vscode/extensions`
-  - <img src="https://www.microsoft.com/favicon.ico" width=16 height=16/> **Windows** `%USERPROFILE%\.vscode\extensions`
-  
-
-
-Clone the Material Theme repository as `achilleslinux.Akonio-Material-Theme`:
+Or install from a terminal:
 
 ```shell
-git clone https://github.com/achilleslinux/Akonio-Material-Theme.git achilleslinux.Akonio-Material-Theme
+code --install-extension AvinashKumar.akonio
 ```
 
+The extension is also on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio).
 
-## Activate theme
+### Install a release package
 
-Launch *Quick Open*,
+Versioned `.vsix` files are attached to [GitHub Releases](https://github.com/achilleslinux/Akonio-Material-Theme/releases).
 
-  - <img src="https://www.kernel.org/theme/images/logos/favicon.png" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf">Linux</a> `Ctrl + Shift + P`
-  - <img src="https://developer.apple.com/favicon.ico" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf">macOS</a> `⌘ + Shift + P`
-  - <img src="https://www.microsoft.com/favicon.ico" width=16 height=16/> <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf">Windows</a> `Ctrl + Shift + P`
+```shell
+code --install-extension akonio-<version>.vsix
+```
 
-Type `theme` and choose `Preferences: Color Theme`, then select the Akonio Theme from the list. After the activation the theme will set the correct icons theme for you, based on your picked theme variant.
+You can also use **Extensions: Install from VSIX...** from the Command Palette.
 
+## Use it
 
-Packaged builds are published as ```.vsix``` assets on the [GitHub Releases](https://github.com/achilleslinux/Akonio-Material-Theme/releases) page. Download a release asset and install it with `code --install-extension <file>.vsix`, or use **Extensions: Install from VSIX...** in VS Code.
+1. Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`).
+2. Run **Preferences: Color Theme** and choose an Akonio variant.
+3. Run **Preferences: File Icon Theme** and choose **Akonio**.
 
-Feel free to fork this repo and customize it.
-Please star the repo
+## Development
+
+Package a local build:
+
+```shell
+npm install
+npm run package
+```
+
+Report bugs and ideas in [GitHub Issues](https://github.com/achilleslinux/Akonio-Material-Theme/issues).
+
+## License
+
+[MIT](LICENSE.txt)
