@@ -37,6 +37,8 @@
 		"dark theme",
 		"glass",
 		"glass theme",
+		"ai",
+		"ai theme",
 		"reactnative"
 	],
 	"homepage": "https://github.com/achilleslinux/Akonio-Material-Theme",
@@ -62,6 +64,11 @@
 				"label": "Akonio Glass",
 				"uiTheme": "vs-dark",
 				"path": "./themes/Akonio-glass-theme.json"
+			},
+			{
+				"label": "Akonio AI",
+				"uiTheme": "vs-dark",
+				"path": "./themes/Akonio-ai-theme.json"
 			}
 		],
 		"iconThemes": [

@@ -1,6 +1,6 @@
 # Akonio Material Theme
 
-Dark, light, grey, and glass color themes for Visual Studio Code, with a matching file icon theme.
+Dark, light, grey, glass, and AI color themes for Visual Studio Code, with a matching file icon theme.
 
 **Current release: [v8.0.2](https://github.com/achilleslinux/Akonio-Material-Theme/releases/tag/v8.0.2).** This version adds **Akonio Glass**, a frosted dark theme with ice-cyan focus, hairline borders, and a cooler syntax palette.
 
@@ -18,13 +18,33 @@ Dark, light, grey, and glass color themes for Visual Studio Code, with a matchin
 | **Akonio Dark** | Near-black editor with gold highlights |
 | **Akonio Light** | Light workbench for daytime reading |
 | **Akonio Grey** | Soft grey surfaces with the same syntax colors |
-| **Akonio Glass** | Frosted midnight panes, ice-cyan focus, and cool syntax colors |
+| **Akonio Glass** | Frosted panes over a clear night editor, with translucent popups and prism syntax colors |
+| **Akonio AI** | Warm graphite built for long coding sessions, with violet reserved for AI suggestions |
+
+### Akonio Glass
 
 <p>
   <img src="images/akonio-glass.png" width="96" alt="Akonio Glass icon">
 </p>
 
-Akonio Glass uses layered slate surfaces, hairline cyan borders, and a cool syntax palette: violet keywords, aqua operators, mint strings, and warm constants. Select **Akonio Glass** from the Color Theme picker.
+Akonio Glass treats the editor as clear glass and the surrounding panes as frosted glass, edged with fine borders that catch the light. Hovers, suggestions, menus, Quick Open, notifications, and the find widget are translucent, so your code shows through faintly behind them. Selections, list highlights, inputs, and buttons are tinted light rather than solid blocks.
+
+Syntax colors are spaced evenly around the spectrum at the same brightness, like light split through a prism: lilac keywords, azure functions, aqua operators, mint strings, champagne types, peach numbers, and rose tags. JSON keys step through the same spectrum as they nest deeper.
+
+VS Code cannot make the window itself see-through, so the side bar, panel, and title and status bars are solid colors that look frosted.
+
+### Akonio AI
+
+Akonio AI is designed for long coding sessions where you read and review a lot of AI-written code.
+
+- **Violet always means AI.** Inline suggestions, inline chat, proposed edits, and chat use violet, and no syntax color does. A suggestion can never look like code you wrote. A pending AI insertion is violet until you accept it; normal diffs stay green and red.
+- **Hue shows the category, brightness shows the role.** Functions are gold: bright where they are declared, pale where they are called. Types are sky blue, bright where declared. You can find where things are defined by scanning for the brighter shades.
+- **Control flow stands out.** `if`, `return`, `throw`, `await`, `&&`, `!`, ternaries, and Rust's `?` and `mut` are coral. Declaration keywords such as `const`, `function`, and `import` are a quieter shade of the same hue.
+- **You can see where values change.** When the cursor is on a variable, places that write to it are highlighted in coral and places that read it in steel blue. With semantic highlighting, mutable bindings are underlined, `unsafe` code is red, and deprecated APIs are struck through.
+- **Comments are easy to read.** Comments and docstrings use a muted green-grey that stays legible instead of fading out.
+- **Review-friendly diffs.** Changed words are marked more strongly than changed lines, so small edits are easy to spot.
+
+The background is a warm graphite instead of black. Select **Akonio AI** from the Color Theme picker.
 
 ## Install
 
