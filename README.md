@@ -2,7 +2,7 @@
 
 Dark, light, grey, glass, and AI color themes for Visual Studio Code, with a matching file icon theme.
 
-**Current release: [v8.0.2](https://github.com/achilleslinux/Akonio-Material-Theme/releases/tag/v8.0.2).** This version adds **Akonio Glass**, a frosted dark theme with ice-cyan focus, hairline borders, and a cooler syntax palette.
+**Current release: [v8.1.0](https://github.com/achilleslinux/Akonio-Material-Theme/releases/tag/v8.1.0).** This version adds **Akonio AI**, a warm graphite theme that keeps violet for AI suggestions, and reworks **Akonio Glass** with frosted panes and translucent popups.
 
 [![Version](https://img.shields.io/visual-studio-marketplace/v/AvinashKumar.akonio)](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio)
 [![Installs](https://img.shields.io/visual-studio-marketplace/i/AvinashKumar.akonio)](https://marketplace.visualstudio.com/items?itemName=AvinashKumar.akonio)
@@ -64,10 +64,10 @@ The extension is also on the [Visual Studio Marketplace](https://marketplace.vis
 
 ### Install a release package
 
-Versioned `.vsix` files are attached to [GitHub Releases](https://github.com/achilleslinux/Akonio-Material-Theme/releases). The current package is [akonio-8.0.2.vsix](https://github.com/achilleslinux/Akonio-Material-Theme/releases/download/v8.0.2/akonio-8.0.2.vsix).
+Versioned `.vsix` files are attached to [GitHub Releases](https://github.com/achilleslinux/Akonio-Material-Theme/releases). The current package is [akonio-8.1.0.vsix](https://github.com/achilleslinux/Akonio-Material-Theme/releases/download/v8.1.0/akonio-8.1.0.vsix).
 
 ```shell
-code --install-extension akonio-8.0.2.vsix
+code --install-extension akonio-8.1.0.vsix
 ```
 
 You can also use **Extensions: Install from VSIX...** from the Command Palette.
