@@ -71,7 +71,7 @@
 		"start": "npm run build; npm run package",
 		"publish": "vsce publish"
 	},
-	"dependencies": {
-		"vsce": "^1.77.0"
+	"devDependencies": {
+		"@vscode/vsce": "^4.1.1"
 	}
 }
